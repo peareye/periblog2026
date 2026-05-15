@@ -1,0 +1,23 @@
+services:
+  web:
+    build: ./docker/web
+    ports:
+      - "80:80"
+    tty: true
+    volumes:
+      - .:/var/www/periblog2026
+      - ./docker/web/apache-host.conf:/etc/apache2/sites-enabled/000-default.conf
+      - ./docker/web/99-dev.ini:/usr/local/etc/php/conf.d/99-dev.ini
+
+  db:
+    platform: linux/arm64
+    image: mysql:8.0
+    ports:
+      - "3306:3306"
+    volumes:
+      - ~/.mysql-data/periblog2026:/var/lib/mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}

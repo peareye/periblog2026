@@ -1,0 +1,33 @@
+{
+    "name": "pitoncms/piton",
+    "description": "Designer Forward CMS",
+    "type": "project",
+    "license": "AGPL-3.0-or-later",
+    "homepage": "https://github.com/PitonCMS/Piton",
+    "authors": [
+        {
+            "name": "Wolfgang Moritz",
+            "email": "wolfmoritz@gmail.com"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "pitoncms/engine": "^1.0.8"
+        },
+    "autoload": {
+        "psr-4": {
+            "PitonCMS\\": "app/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true
+    },
+    "scripts": {
+        "post-create-project-cmd": [
+            "Piton\\Library\\Utilities\\PitonBuild::createProject"
+        ],
+        "post-update-cmd": [
+            "Piton\\Library\\Utilities\\PitonBuild::updateEngine"
+        ]
+    }
+}
