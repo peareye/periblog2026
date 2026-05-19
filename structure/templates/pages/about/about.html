@@ -1,0 +1,91 @@
+{% extends 'pages/_base_layout.html' %}
+
+{% block body %}
+  {# {{ getBlockElementsHtml(page.blocks.contentBlock) }} #}
+
+    <div class="about-main">
+
+    <!-- Top: photo + intro side by side -->
+    <div class="about-hero">
+
+      <div class="about-photo-wrap">
+        <div class="about-photo">
+          <div class="about-photo-placeholder">
+            
+            
+            {{ getMediaSrcSet(page.media.filename, element.media.caption) }}</div>
+        
+        </div>
+      </div>
+
+      <div class="about-intro">
+        <p class="greeting">A little about me —</p>
+        <h1 class="headline">Living life &amp;<br/><em>loving it.</em></h1>
+        <p class="sub">
+          I'm Peri. I live in Seattle, which means I've made peace with the rain
+          and developed an unreasonable fondness for a good cup of tea. I write
+          about the things I love: cooking experiments that sometimes go sideways,
+          stories that make me laugh, and the occasional brush with the paranormal.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Divider -->
+    <hr class="section-divider" />
+
+    <!-- Body copy -->
+    <div class="about-body">
+
+      <div class="about-section">
+        <h2 class="section-heading">The kitchen is my happy place</h2>
+        <p>
+          I've been cooking and experimenting for as long as I can remember. Some
+          experiments turn out brilliantly — like the lavender and vanilla infused
+          vodka that became a house legend. Others are quietly forgotten. Either
+          way, the kitchen is where I feel most like myself. You can find all my
+          recipes over at
+          <a href="http://perisplaceforrecipes.com" class="inline-link">Peri's Place for Recipes</a>.
+        </p>
+      </div>
+
+      <div class="about-section">
+        <h2 class="section-heading">I believe in a good story</h2>
+        <p>
+          This blog started as a place to put the things I couldn't stop thinking
+          about — a funny family photo, a film that floored me, a night of ghost
+          hunting that genuinely spooked us all. Life is full of stories worth
+          telling, and I'd rather write them down than let them disappear.
+        </p>
+      </div>
+
+      <div class="about-section">
+        <h2 class="section-heading">Seattle, rain and all</h2>
+        <p>
+          I've been in Seattle long enough to call it home, and I wouldn't have it
+          any other way. My husband Wolf and I make the most of it — good food,
+          great friends, and the occasional adventure. Wolf has his own corner of
+          the internet over at
+          <a href="http://wolfmoritz.com" class="inline-link">wolfmoritz.com</a>.
+        </p>
+      </div>
+
+    </div>
+
+      <hr class="section-divider" />
+
+      <div class="about-cta">
+        <div class="cta-block">
+          <span class="cta-label">Want to say hello?</span>
+          <a href="/contact" class="read-more">Get in touch &rarr;</a>
+        </div>
+        <div class="cta-block">
+          <span class="cta-label">Ready to read?</span>
+          <a href="/all-stories" class="read-more">Browse the stories &rarr;</a>
+        </div>
+      </div>
+
+  
+
+  </div>
+{% endblock body %}

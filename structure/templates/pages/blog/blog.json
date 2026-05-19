@@ -1,0 +1,31 @@
+{
+ "templateName": "Blog Post",
+ "templateDescription": "Blog post template with an image at the top. Also allows for embedding video, gallery, and image. Also allows for creating separate 'chapters' within your blog by adding a new content block.",
+ "showSubTitle": true,
+ "showFeaturedImage": true,
+ "templateType": "collection",
+ "blocks": [{
+      "name": "Initial Content",
+      "key": "initialContent",
+      "description": "If you are planning on a block quote in your blog post, add the initial content here. The blockquote will appear after this and before the rest of the content.",
+      "elementTypeOptions": [
+        "text/text"
+      ],
+      "elementCountLimit": 1
+    },
+     {
+      "name": "Block Quote",
+      "key": "blockQuote",
+      "description": "If you want to embed a blockquote into your blog post to emphasize something",
+      "elementTypeOptions": [
+        "text/text"
+      ],
+      "elementCountLimit": 1
+    },
+    {
+      "name": "More Content",
+      "key": "contentBlock",
+      "description": "Page Content Blocks"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+    "templateName": "About Page",
+    "templateDescription": "About Me Page Template",
+    "showFeaturedImage": true,
+    "templateType": "page",
+    "blocks": [
+        {
+            "name": "Content",
+            "key": "contentBlock",
+            "description": "Simple text areas"
+        }
+    ]
+}

@@ -7,11 +7,7 @@
   "blocks": [{
       "name": "Hero Image",
       "key": "heroBlock",
-      "description": "Large full width image",
-      "elementTypeOptions": [
-        "hero/hero"
-      ],
-      "elementCountLimit": 1
+      "description": "Header block"
     },
     {
       "name": "Content",

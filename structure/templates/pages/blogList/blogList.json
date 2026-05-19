@@ -1,0 +1,16 @@
+{
+ "templateName": "Blog List",
+ "templateDescription": "List of all blog posts. Can be all or filtered by collection. Create a new blogList when creating a new collection.",
+ "showSubTitle": true,
+ "showFeaturedImage": true,
+ "templateType": "page",
+ "settings": [
+  {
+    "category": "page",
+    "label": "Collection ID",
+    "key": "collectionId",
+    "inputType": "text",
+    "help": "Enter the collection ID from site settings > Collections. Hover over collection name."
+  }
+ ]
+}

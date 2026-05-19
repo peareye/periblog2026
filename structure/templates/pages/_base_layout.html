@@ -11,25 +11,29 @@
     {% endif %}
 
     <title>{{ page.title ~ ' | ' ~ site.settings.siteName|default('PitonCMS') }}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="{{ baseUrl() }}/assets/{{ site.settings.theme|default('default') }}/css/main.css">
     <link rel="stylesheet" href="{{ baseUrl() }}/assets/fancybox/fancybox/fancybox.css">
 
 </head>
 
 <body>
+
     {{ include("includes/_navbar.html") }}
+    
+<div class="wrapper">
+
     {% block hero %}
     {% endblock hero %}
 
-    <div class="container">
-        <main>
-            {% block body %}
-            {% endblock %}
-        </main>
-            {% block sidebar %}
-            {% endblock %}
-    </div>
+    {% block body %}
+    {% endblock %}
 
+    {% block sidebar %}
+    {% endblock %}
+            
+</div>
+ 
     {{ include("includes/_footer.html") }}
 
     <script nonce="{{ site.environment.cspNonce }}" src="{{ baseUrl() }}/admin/js/dist/front.js?v={{ site.environment.assetVersion }}"></script>

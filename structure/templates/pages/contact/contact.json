@@ -1,0 +1,13 @@
+{
+    "templateName": "Contact Page",
+    "templateDescription": "Contact page.",
+    "showFeaturedImage": false,
+    "templateType": "page",
+    "blocks": [
+        {
+            "name": "Content",
+            "key": "contentBlock",
+            "description": "Various Elements"
+        }
+    ]
+}

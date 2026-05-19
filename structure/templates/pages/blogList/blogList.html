@@ -1,0 +1,74 @@
+{% extends 'pages/_base_layout.html' %} 
+
+{% block body %}
+
+<div class="stories-main">
+
+    <header class="stories-header">
+      <p class="greeting">Everything, in one place —</p> 
+      <h1 class="headline">All <em>stories.</em></h1>      
+    </header>
+
+    <!-- Filter tabs -->
+    <div class="stories-filters" role="navigation" aria-label="Filter posts by category">
+      <a href="{{ getPathForPage('all-stories') }}" class="filter-btn {% if inUrl('all-stories') %}filter-btn--active{% endif %}">All</a>
+      {% for col in getCollections() %}
+      {# {{dump(col)}} #}
+        {% if col.page_count > 0 %}
+        <a href="{{ getPathForPage(col.collection_slug) }}" class="filter-btn {% if inUrl(col.collection_slug) %}filter-btn--active{% endif %}">{{ col.collection_title }}</a>
+        {% endif %}
+      {% endfor %}
+
+    </div>
+
+    {% if inUrl('all-stories') %}
+      {% set posts = getPublishedRankedCollectionPagesWithPagination('recent', 5) %}
+    {% else %}
+      {% set posts = getCollectionPagesWithPagination(page.settings.collectionId, 5) %}
+    {% endif %}
+
+    <!-- Post list -->
+    {% if posts %}
+    <ol class="stories-list">
+
+      {% for p in posts %}
+      <li class="story-item">
+        <article class="story-card">
+
+          {% if p.media %}
+          <div class="story-card-img">
+            {{ getMediaSrcSet(p.media.filename) }}
+          </div>
+          {% endif %}
+
+          <div class="story-card-body">
+            <span class="post-cat">{{ p.collection_title }}</span>
+            <h2 class="story-title">
+              <a href="{{ getPathForPage(p.page_slug, p.collection_slug) }}">{{ p.title }}</a>
+            </h2>
+            <p class="story-excerpt">
+              {{ p.first_element_content }}
+            </p>
+            <time class="story-date">{{ p.published_date|date("F j, Y") }}</time>
+          </div>
+        </article>
+      </li>
+      {% endfor %}
+    </ol>
+    {% else %}
+    <!-- Empty state (shown by JS when filter has no matches) -->
+    <p class="stories-empty" aria-live="polite" hidden>
+      No stories in this category yet — check back soon.
+    </p>
+    {% endif %}
+        {# Print pagination navigation #}
+    {{ pagination() }}
+  </div>
+
+
+ {% endblock body %}
+ 
+ {% block sidebar%}
+
+
+ {% endblock sidebar %}

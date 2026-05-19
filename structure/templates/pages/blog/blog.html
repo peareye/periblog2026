@@ -1,0 +1,96 @@
+{% extends 'pages/_base_layout.html' %} 
+
+{% block body %}
+{# {{ dump(page)}} #}
+<div class="post-layout">
+    <!-- ── Main column ──────────────────────────────────────── -->
+    <main class="post-main">
+    <article>
+      <header class="post-header">
+
+        <span class="post-cat">{{ page.collectionTitle }}</span>
+
+        <h1 class="post-headline">
+          {{ page.title }} 
+        </h1>
+
+        <div class="post-meta">
+          <time datetime="{{ page.published_date|date('F j, Y') }}" class="sidebar-post-date">{{ page.published_date|date('F j, Y') }}</time>
+        </div> 
+      </header>
+
+      <!-- Hero image -->
+      <figure class="post-figure">
+       
+		 {{ getMediaSrcSet(page.media.filename, element.media.caption) }}
+        <figcaption>
+         {{  page.media.caption }}
+        </figcaption>
+      </figure>
+
+      <!-- Post body -->
+      <div class="post-body">
+        {{ getBlockElementsHtml(page.blocks.initialContent) }} {% if
+        page.blocks.blockQuote %}
+        <blockquote class="pull-quote">
+          {{ getBlockElementsHtml(page.blocks.blockQuote)}}
+        </blockquote>
+        {% endif %} {{ getBlockElementsHtml(page.blocks.contentBlock) }}
+      </div>
+
+      <!-- Post footer -->
+      <footer class="post-footer">
+        <a href="/all-stories" class="read-more">← Back to all stories</a>
+      </footer>
+    </article>
+  </main>
+
+
+
+
+ {% endblock body %}
+
+
+ {% block sidebar%}
+
+ <aside class="post-sidebar">
+    <div class="sidebar-block">
+      <h2 class="sidebar-heading">Recent posts</h2>
+
+       <ol class="sidebar-post-list">
+      {% for post in getPublishedRankedCollectionPages('recent', 4) %}
+
+      <li class="sidebar-post-item {% if link.currentPage %}active {% endif %}">
+        <span class="post-cat">{{ post.collection_title }}</span>
+        <a
+          href="{{ getPathForPage(post.page_slug, post.collection_slug)}}"
+          class="sidebar-post-title"
+        >
+          {{ post.title}}
+        </a>
+       <time class="sidebar-post-date" datetime="{{ post.published_date|date('F j, Y') }}">{{ post.published_date|date('F j, Y') }}</time>
+      </li>
+      {% endfor %}
+    </ol>
+
+
+    </div>
+
+    <div class="sidebar-block">
+      <h2 class="sidebar-heading">Elsewhere</h2>
+      <ul class="sidebar-links">
+        <li>
+          <a href="http://perisplaceforrecipes.com" class="sidebar-ext-link"
+            >Peri's Recipes ↗</a
+          >
+        </li>
+        <li>
+          <a href="http://wolfmoritz.com" class="sidebar-ext-link"
+            >Wolf Moritz ↗</a
+          >
+        </li>
+      </ul>
+    </div>
+  </aside>
+  </div>
+ {% endblock sidebar %}
