@@ -1,1 +1,57 @@
- 
+.pagination {
+  font-family       : "Helvetica Neue", Arial, sans-serif;
+  margin-block-start: 2rem;
+
+  display: flex;
+  gap    : .5rem;
+
+  .page-link {
+    a {
+      padding      : .5rem 1rem;
+      border-radius: 1.5rem;
+      border       : solid 1px var(--c-border);
+      color        : var(--c-accent);
+
+      transition: all 250ms ease;
+
+      &:hover {
+        background-color: var(--c-accent-5);
+        border-color    : var(--c-accent);
+        color           : var(--c-accent);
+      }
+    }
+
+    &:first-child a,
+    &:last-child a {
+      border     : none;
+      line-height: .75;
+      font-weight: 300;
+
+      &:hover {
+        background-color: transparent;
+      }
+    }
+
+    +.active a {
+      border-color    : var(--c-accent);
+      background-color: var(--c-accent);
+      background-color: var(--c-accent);
+      color           : var(--c-white);
+      cursor          : default;
+
+    }
+
+    &.disabled a {
+      color         : var(--c-accent-35);
+      cursor        : default;
+      pointer-events: none;
+    }
+
+    .ellipsis {
+      padding-block-start: .25rem;
+      pointer-events     : none;
+      cursor             : default;
+      color              : var(--c-accent);
+    }
+  }
+}

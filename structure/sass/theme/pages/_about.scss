@@ -1,0 +1,81 @@
+/* ══════════════════════════════════════════════════════════════
+   ABOUT PAGE
+   ══════════════════════════════════════════════════════════════ */
+.about-main {
+  flex               : 1;
+  max-width          : 53.75rem;
+  margin-inline      : auto;
+  padding-block-start: 3.75rem;
+  padding-block-end  : 3.75rem;
+}
+
+.about-hero {
+  display              : grid;
+  grid-template-columns: 1fr 1fr;
+  gap                  : 2rem;
+  align-items          : start;
+}
+
+.about-intro .sub {
+  // font-family  : 'Helvetica Neue', Arial, sans-serif;
+  // font-size    : 1rem;
+  // color        : var(--c-text-muted);
+  // line-height  : 1.8;
+  // max-width    : 400px;
+  // margin-bottom: 36px;
+}
+
+.about-photo-wrap {
+  padding-top: .5rem;
+}
+
+.about-photo img,
+.about-photo .about-photo-placeholder {
+  display   : block;
+  object-fit: cover;
+  border    : 1px solid var(--c-border);
+  box-shadow: 5px 5px 0 var(--c-shadow-light);
+}
+
+.about-body {
+  display       : flex;
+  flex-direction: column;
+  gap           : 2rem;
+  margin-bottom : 3.25rem;
+}
+
+.about-section p {
+  font-size  : 1rem;
+  line-height: 1.85;
+  color      : var(--c-text-body);
+  max-width  : 80ch;
+}
+
+.about-cta {
+  display: flex;
+  gap    : 3rem;
+}
+
+.cta-block {
+  display       : flex;
+  flex-direction: column;
+  gap           : 8px;
+}
+
+.cta-label {
+  font-family   : 'Helvetica Neue', Arial, sans-serif;
+  font-size     : 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color         : var(--c-text-muted);
+}
+
+@media (max-width: 800px) {
+  .about-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .about-cta {
+    flex-direction: column;
+  }
+}

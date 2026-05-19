@@ -1,0 +1,16 @@
+/* ══════════════════════════════════════════════════════════════
+   WRAPPER — constrains all page content to --max-width
+   ══════════════════════════════════════════════════════════════ */
+.wrapper {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: 60px;
+}
+
+@media (max-width: 800px) {
+  /* ── Wrapper ────────────────────────────────────────────── */
+  .wrapper {
+    padding-inline: 24px;
+  }
+}

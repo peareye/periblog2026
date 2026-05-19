@@ -1,1 +1,74 @@
- 
+/* The checkbox that holds open/closed state — visually hidden */
+.nav-toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Hamburger label — visible button, 44×44 min hit area (WCAG 2.5.5) */
+.nav-toggle-label {
+  display: none;           /* hidden on desktop */
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  transition: background-color 0.2s;
+  flex-shrink: 0;
+}
+
+.nav-toggle-label:hover {
+  background-color: var(--c-accent-5);
+}
+
+/* Three-bar icon built entirely from box-shadow */
+.nav-toggle-label .hamburger,
+.nav-toggle-label .hamburger::before,
+.nav-toggle-label .hamburger::after {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--c-text-muted);
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.2s ease, background-color 0.2s;
+  position: relative;
+}
+
+.nav-toggle-label .hamburger::before,
+.nav-toggle-label .hamburger::after {
+  content: '';
+  position: absolute;
+  left: 0;
+}
+
+.nav-toggle-label .hamburger::before { top: -7px; }
+.nav-toggle-label .hamburger::after  { top:  7px; }
+
+/* Animate to X when open */
+.nav-toggle:checked ~ .nav .nav-toggle-label .hamburger {
+  background: transparent;
+}
+.nav-toggle:checked ~ .nav .nav-toggle-label .hamburger::before {
+  transform: rotate(45deg) translate(5px, 5px);
+  background: var(--c-accent);
+}
+.nav-toggle:checked ~ .nav .nav-toggle-label .hamburger::after {
+  transform: rotate(-45deg) translate(5px, -5px);
+  background: var(--c-accent);
+}
+
+@media (max-width: 800px) {
+   /* ── Hamburger nav ──────────────────────────────────────── */
+  .nav-toggle-label {
+    display: flex;      /* show hamburger button */
+  }
+    /* Open state — driven purely by the checkbox sibling */
+  .nav-toggle:checked ~ .nav .nav-links {
+    max-height: 600px;    /* large enough for any reasonable link count */
+    padding: 8px 0 20px;
+  }
+}

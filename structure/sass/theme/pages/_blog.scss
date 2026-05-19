@@ -1,0 +1,268 @@
+/* ══════════════════════════════════════════════════════════════
+   POST PAGE (individual article)
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Page layout: content + sidebar ──────────────────────── */
+.post-layout {
+  flex                 : 1;
+  display              : grid;
+  grid-template-columns: 1fr 280px;
+  gap                  : 64px;
+  max-width            : 1080px;
+  width                : 100%;
+  margin               : 0 auto;
+  padding              : 52px 60px 80px;
+  align-items          : start;
+}
+
+/* ── Post header ──────────────────────────────────────────── */
+.post-header {
+  margin-bottom: 36px;
+}
+
+/* .post-cat is shared with the homepage list — defined above */
+
+.post-headline {
+  font-size  : 2.25rem;
+  /* 36px */
+  line-height: 1.2;
+  font-weight: normal;
+  color      : var(--c-text);
+  margin     : 12px 0 16px;
+}
+
+.post-headline em {
+  color     : var(--c-accent);
+  font-style: italic;
+}
+
+.post-meta {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size  : 1rem;
+  color      : var(--c-text-muted);
+  display    : flex;
+  align-items: center;
+  gap        : 8px;
+}
+
+.post-meta-divider {
+  color: var(--c-warm);
+}
+
+/* ── Hero image ───────────────────────────────────────────── */
+.post-figure {
+  margin: 0 0 44px;
+}
+
+.post-figure img {
+  display   : block;
+  width     : 100%;
+  /* Polaroid-style white frame */
+  padding   : 10px 10px 44px;
+  background: var(--c-white);
+  box-shadow: 0 4px 20px var(--c-ink-shadow);
+  box-sizing: border-box;
+}
+
+.post-figure figcaption {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size  : 1rem;
+  color      : var(--c-text-muted);
+  font-style : italic;
+  text-align : center;
+  margin-top : 14px;
+}
+
+/* ── Post body copy ───────────────────────────────────────── */
+.post-body {
+  max-width: 65ch;
+  /* comfortable reading width */
+}
+
+.post-body p {
+  font-size    : 1.0625rem;
+  /* 17px — slightly larger for long-form */
+  line-height  : 1.9;
+  color        : var(--c-text-body);
+  margin-bottom: 1.5rem;
+}
+
+.post-body h2 {
+  font-size     : 1.25rem;
+  font-weight   : normal;
+  font-family   : Georgia, 'Times New Roman', serif;
+  color         : var(--c-text);
+  margin        : 2.5rem 0 1rem;
+  padding-bottom: 6px;
+  border-bottom : 0.5px solid var(--c-border);
+}
+
+.post-body blockquote {
+  margin     : 2rem 0;
+  padding    : 0 0 0 24px;
+  border-left: 3px solid var(--c-warm);
+  font-size  : 1.125rem;
+  /* 18px */
+  font-style : italic;
+  color      : var(--c-text-muted);
+  line-height: 1.75;
+}
+
+/* ── Post footer ──────────────────────────────────────────── */
+.post-footer {
+  margin-top : 52px;
+  padding-top: 28px;
+  border-top : 0.5px solid var(--c-border);
+}
+
+/* ── Sidebar ──────────────────────────────────────────────── */
+.post-sidebar {
+  position      : sticky;
+  top           : 40px;
+  display       : flex;
+  flex-direction: column;
+  gap           : 40px;
+}
+
+.sidebar-block {
+  display       : flex;
+  flex-direction: column;
+  gap           : 16px;
+}
+
+.sidebar-heading {
+  font-family   : 'Helvetica Neue', Arial, sans-serif;
+  font-size     : 1rem;
+  font-weight   : normal;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color         : var(--c-accent);
+  padding-bottom: 10px;
+  border-bottom : 0.5px solid var(--c-border);
+}
+
+/* Sidebar post list */
+.sidebar-post-list {
+  list-style    : none;
+  display       : flex;
+  flex-direction: column;
+}
+
+.sidebar-post-item {
+  position        : relative;
+  /* contains the stretched link */
+  display         : flex;
+  flex-direction  : column;
+  gap             : 3px;
+  padding         : 12px 8px;
+  border-bottom   : 0.5px solid var(--c-border-light);
+  border-radius   : 4px;
+  transition      : background-color 0.2s, transform 0.25s ease;
+  transform-origin: left center;
+}
+
+.sidebar-post-item:first-child {
+  padding-top: 0;
+}
+
+.sidebar-post-item:hover,
+.sidebar-post-item:focus-within {
+  background-color: var(--c-accent-5);
+  transform       : scale(1.015);
+}
+
+/* Active / current post — static state indicator */
+.sidebar-post-item--active {
+  background-color: var(--c-accent-7);
+  padding-left    : 12px;
+  border-left     : 2px solid var(--c-accent);
+}
+
+.sidebar-post-item--active:hover,
+.sidebar-post-item--active:focus-within {
+  background-color: var(--c-accent-12);
+}
+
+.sidebar-post-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size  : 1rem;
+  color      : var(--c-text);
+  line-height: 1.4;
+  transition : color 0.2s;
+}
+
+/* Stretched link — makes the entire .sidebar-post-item clickable */
+.sidebar-post-title::after {
+  content : '';
+  position: absolute;
+  inset   : 0;
+}
+
+.sidebar-post-title:hover,
+.sidebar-post-title:focus-visible {
+  color: var(--c-accent);
+}
+
+.sidebar-post-title:focus {
+  outline: none;
+}
+
+.sidebar-post-title:focus-visible {
+  outline       : 2px solid var(--c-accent);
+  outline-offset: 2px;
+  border-radius : 2px;
+}
+
+.sidebar-post-date {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size  : 1rem;
+  color      : var(--c-text-subtle);
+}
+
+/* Sidebar external links */
+.sidebar-links {
+  list-style    : none;
+  display       : flex;
+  flex-direction: column;
+  gap           : 8px;
+}
+
+.sidebar-ext-link {
+  font-family   : 'Helvetica Neue', Arial, sans-serif;
+  font-size     : 1rem;
+  color         : var(--c-accent);
+  border-bottom : 1px solid var(--c-accent);
+  padding-bottom: 2px;
+  display       : inline-block;
+  transition    : color 0.2s, border-color 0.2s, letter-spacing 0.2s;
+}
+
+.sidebar-ext-link:hover,
+.sidebar-ext-link:focus-visible {
+  color         : var(--c-accent-dark);
+  border-color  : var(--c-accent-dark);
+  letter-spacing: 0.03em;
+}
+
+@media (max-width: 800px) {
+
+  /* Post */
+  .post-layout {
+    grid-template-columns: 1fr;
+    gap                  : 0;
+    padding              : 36px 24px 60px;
+  }
+
+  .post-sidebar {
+    display: none;
+  }
+
+  .post-headline {
+    font-size: 1.75rem;
+    /* 28px */
+  }
+
+  .post-body {
+    max-width: 100%;
+  }
+}

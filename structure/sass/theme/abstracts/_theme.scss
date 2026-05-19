@@ -1,0 +1,46 @@
+
+/* ══════════════════════════════════════════════════════════════
+   CSS CUSTOM PROPERTIES
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  /* ── Surfaces ─────────────────────────────────────────── */
+  --c-bg:              hsl(34, 47%, 96%);    /* #FAF6F1 */
+  --c-bg-hover:        hsl(36, 60%, 98%);    /* #FDFAF7 */
+  --c-white:           hsl(0, 0%, 100%);     /* #FFFFFF */
+
+  /* ── Text ─────────────────────────────────────────────── */
+  --c-text:            hsl(26, 50%, 11%);    /* #2A1A0E — primary */
+  --c-text-body:       hsl(26, 32%, 17%);    /* #3A2A1E — body copy */
+  --c-text-muted:      hsl(22, 32%, 27%);    /* #5C4030 — muted / nav / footer */
+  --c-text-subtle:     hsl(26, 15%, 54%);    /* #9C8878 — dates */
+  --c-text-caption:    hsl(22, 18%, 46%);    /* #8B7060 — photo captions */
+
+  /* ── Accent ───────────────────────────────────────────── */
+  --c-accent:          hsl(26, 40%, 39%);    /* #8B5E3C */
+  --c-accent-dark:     hsl(26, 54%, 27%);    /* #6B4020 */
+  --c-accent-darker:   hsl(29, 66%, 18%);    /* #4E2E10 */
+
+  /* ── Borders & dividers ───────────────────────────────── */
+  --c-border:          hsl(37, 24%, 83%);    /* #DDD5C8 */
+  --c-border-light:    hsl(34, 23%, 91%);    /* #EDE8E2 */
+  --c-warm:            hsl(35, 36%, 64%);    /* #C4A882 */
+
+  /* ── Shadows / depth ──────────────────────────────────── */
+  --c-shadow-light:    hsl(33, 34%, 86%);    /* #E8DDD0 */
+  --c-shadow-mid:      hsl(35, 31%, 76%);    /* #D4C4AE */
+
+  /* ── Accent with alpha ────────────────────────────────── */
+  --c-accent-4:        hsla(26, 40%, 39%, 0.04);
+  --c-accent-5:        hsla(26, 40%, 39%, 0.05);
+  --c-accent-7:        hsla(26, 40%, 39%, 0.07);
+  --c-accent-8:        hsla(26, 40%, 39%, 0.08);
+  --c-accent-12:       hsla(26, 40%, 39%, 0.12);
+  --c-accent-15:       hsla(26, 40%, 39%, 0.15);
+  --c-accent-35:       hsla(26, 40%, 39%, 0.35);
+  --c-ink-shadow:      hsla(24, 72%, 14%, 0.13);  /* polaroid drop shadow */
+  --c-btn-shadow:      hsla(26, 54%, 27%, 0.30);  /* submit button hover */
+
+  /* ── Layout ───────────────────────────────────────────── */
+  --max-width:         1200px;
+  --nav-height:        72px;
+}

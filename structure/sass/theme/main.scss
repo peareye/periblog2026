@@ -1,9 +1,35 @@
-@import 'vendor/vendor';
-@import '../fontawesome/scss/fontawesome.scss';
-@import '../fontawesome/scss/brands.scss';
-@import '../fontawesome/scss/solid.scss';
-@import 'vars/vars';
+/* Main SCSS File */
+
+/* Abstracts */
+@import 'abstracts/functions';
+@import 'abstracts/mixins';
+@import 'abstracts/typography';
+@import 'abstracts/theme';
+
+/* Global */
+@import 'global/reset';
 @import 'global/global';
-@import 'elements/elements';
-@import 'includes/includes';
-@import 'pages/pages';
+@import 'global/layout';
+
+/* Includes */
+@import 'includes/navbar';
+@import 'includes/hamburger';
+@import 'includes/footer';
+@import 'includes/pagination';
+@import 'includes/cta';
+
+/* Elements */
+@import 'elements/collection';
+@import 'elements/contact';
+@import 'elements/embedded';
+@import 'elements/gallery';
+@import 'elements/hero';
+@import 'elements/image';
+@import 'elements/text';
+
+/* Pages */
+@import 'pages/home';
+@import 'pages/blog';
+@import 'pages/archive';
+@import 'pages/about'; 
+@import 'pages/contact'; 

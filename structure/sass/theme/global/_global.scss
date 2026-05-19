@@ -1,3 +1,122 @@
-@import 'defaults';
-@import 'layout';
-@import 'buttons';
+html {
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--c-bg);
+  color           : var(--c-text);
+  font-family     : Georgia, 'Times New Roman', serif;
+  font-size       : 1rem;
+  line-height     : 1.7;
+  min-height      : 100dvh;
+  display         : flex;
+  flex-direction  : column;
+}
+
+a {
+  color          : inherit;
+  text-decoration: none;
+}
+
+
+/* ── Global focus ring ────────────────────────────────────────
+   Visible for keyboard users, suppressed for mouse clicks.
+   ─────────────────────────────────────────────────────────── */
+:focus {
+  outline       : 2px solid var(--c-accent);
+  outline-offset: 3px;
+  border-radius : 2px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+:focus-visible {
+  outline       : 2px solid var(--c-accent);
+  outline-offset: 3px;
+  border-radius : 2px;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   SHARED TYPOGRAPHY HELPERS
+   ══════════════════════════════════════════════════════════════ */
+.greeting {
+  font-size    : 1rem;
+  color        : var(--c-accent);
+  font-style   : italic;
+  margin-bottom: 16px;
+}
+
+.headline {
+  font-size    : 2.625rem;
+  /* 42px */
+  line-height  : 1.15;
+  font-weight  : normal;
+  color        : var(--c-text);
+  margin-bottom: 20px;
+}
+
+.headline em {
+  color     : var(--c-accent);
+  font-style: italic;
+}
+
+.sub, .contact-intro > p, h1.headline ~ p, h1.headline ~ p:last-of-type {
+  font-family  : 'Helvetica Neue', Arial, sans-serif;
+  font-size    : 1rem;
+  color        : var(--c-text-muted);
+  line-height  : 1.8; 
+  // max-width    : 400px;
+  margin-bottom: 36px;
+}
+
+.read-more {
+  font-family   : 'Helvetica Neue', Arial, sans-serif;
+  font-size     : 1rem;
+  color         : var(--c-accent);
+  border-bottom : 1px solid var(--c-accent);
+  padding-bottom: 2px;
+  display       : inline-block;
+  transition    : color 0.2s, border-color 0.2s, letter-spacing 0.2s;
+}
+
+.read-more:hover,
+.read-more:focus-visible {
+  color         : var(--c-accent-dark);
+  border-color  : var(--c-accent-dark);
+  letter-spacing: 0.03em;
+}
+
+.section-heading {
+  font-size     : 1rem;
+  font-family   : 'Helvetica Neue', Arial, sans-serif;
+  font-weight   : normal;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color         : var(--c-accent);
+  margin-bottom : 12px;
+}
+
+.section-divider {
+  border    : none;
+  border-top: 0.5px solid var(--c-border);
+  margin    : 0 0 48px;
+}
+
+.inline-link {
+  color         : var(--c-accent);
+  border-bottom : 1px solid var(--c-accent);
+  padding-bottom: 1px;
+  transition    : color 0.2s, border-color 0.2s, background-color 0.2s;
+  border-radius : 2px;
+}
+
+.inline-link:hover,
+.inline-link:focus-visible {
+  color           : var(--c-accent-dark);
+  border-color    : var(--c-accent-dark);
+  background-color: var(--c-accent-8);
+  padding-left    : 2px;
+  padding-right   : 2px;
+}
