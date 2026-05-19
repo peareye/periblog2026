@@ -1,40 +1,57 @@
-<nav id="navbar" class="navbar">
+<!-- Hidden checkbox — drives the CSS hamburger menu open/close -->
+  <input
+    type="checkbox"
+    id="nav-toggle"
+    class="nav-toggle"
+    aria-controls="primary-nav"
+    aria-label="Toggle navigation"
+  />
 
-    <div class="logo">
-      <a href="{{ pathFor('home') }}">{{ site.settings.siteName|default('Piton<span>CMS</span>') }}</a>
-    </div>
+<nav class="nav" id="primary-nav">
+  <div class="logo">
+    <a href="{{ pathFor('home') }}" class="logo"
+      >{{ site.settings.siteName|default('Piton<span>CMS</span>') }}
+    </a>
+  </div>
 
-    <input type="checkbox" name="hamburger-toggle" id="hamburger-toggle" class="toggle">
-    <label for="hamburger-toggle" class="toggle-label-hamburger"><span></span></label>
+     <!-- Hamburger button — visible only on mobile via CSS -->
+    <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle navigation">
+      <span class="hamburger"></span>
+    </label>
 
+  <ul class="nav-links">
 
-      <ul class="nav">
-        {% for navLink in getNavigator('main') %}
+    {% for navLink in getNavigator('main') %} 
+    {% if navLink.childNav %} 
+    {# This is the case for a parent with a child nav dropdown #}
+    
+    <li class="nav-link {% if navLink.currentPage %}active{% endif %}">
+      <input
+        type="checkbox"
+        name="sub-nav-toggle-{{ loop.index }}"
+        class="toggle"
+        id="sub-nav-toggle-{{ loop.index }}"
+      />
+      <label for="sub-nav-toggle-{{ loop.index }}" class="toggle-label"
+        >{{ navLink.title }}&nbsp;&nbsp;
+      </label>
 
-        {% if navLink.childNav %}
-        {# This is the case for a parent with a child nav dropdown #}
-        <li class="nav-link {% if navLink.currentPage %}active{% endif %}">
-
-          <input type="checkbox" name="sub-nav-toggle-{{ loop.index }}" class="toggle" id="sub-nav-toggle-{{ loop.index }}">
-          <label for="sub-nav-toggle-{{ loop.index }}" class="toggle-label">{{ navLink.title }}&nbsp;&nbsp; </label>
-
-          <ul class="subnav">
-            {# Loop through children #}
-            {% for child in navLink.childNav %}
-            <li class="subnav-link">
-              <a href="{{ getNavigationLink(child) }}">{{ child.title }}</a>
-            </li>
-            {% endfor %}
-          </ul>
-
+      <ul class="subnav">
+        {# Loop through children #} {% for child in navLink.childNav %}
+        <li class="subnav-link">
+          <a href="{{ getNavigationLink(child) }}">{{ child.title }}</a>
         </li>
-        {% else %}
-        <li class="nav-link {% if navLink.currentPage %}active{% endif %}">
-          <a href="{{ getNavigationLink(navLink) }}">{{ navLink.title }}
-          </a>
-        </li>
-        {% endif %}
-
         {% endfor %}
       </ul>
+    </li>
+    {% else %}
+    <li><a href="{{ getNavigationLink(navLink) }}">{{ navLink.title }} </a></li>
+    {% endif %} 
+    {% endfor %}
+  </ul>
 </nav>
+
+
+
+
+

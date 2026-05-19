@@ -1,91 +1,92 @@
-{% extends 'pages/_base_layout.html' %}
+{% extends 'pages/_base_layout.html' %} {% block body %} {# {{
+getBlockElementsHtml(page.blocks.contentBlock) }} #}
 
-{% block body %}
-  {# {{ getBlockElementsHtml(page.blocks.contentBlock) }} #}
-
-    <div class="about-main">
-
-    <!-- Top: photo + intro side by side -->
-    <div class="about-hero">
-
-      <div class="about-photo-wrap">
-        <div class="about-photo">
-          <div class="about-photo-placeholder">
-            
-            
-            {{ getMediaSrcSet(page.media.filename, element.media.caption) }}</div>
-        
+<div class="about-main">
+  <!-- Top: photo + intro side by side -->
+  <div class="about-hero">
+    <div class="about-photo-wrap">
+      <div class="about-photo">
+        <div class="about-photo-placeholder">
+          {{ getMediaSrcSet(page.media.filename, element.media.caption) }}
         </div>
       </div>
-
-      <div class="about-intro">
-        <p class="greeting">A little about me —</p>
-        <h1 class="headline">Living life &amp;<br/><em>loving it.</em></h1>
-        <p class="sub">
-          I'm Peri. I live in Seattle, which means I've made peace with the rain
-          and developed an unreasonable fondness for a good cup of tea. I write
-          about the things I love: cooking experiments that sometimes go sideways,
-          stories that make me laugh, and the occasional brush with the paranormal.
-        </p>
-      </div>
-
     </div>
 
-    <!-- Divider -->
-    <hr class="section-divider" />
-
-    <!-- Body copy -->
-    <div class="about-body">
-
-      <div class="about-section">
-        <h2 class="section-heading">The kitchen is my happy place</h2>
-        <p>
-          I've been cooking and experimenting for as long as I can remember. Some
-          experiments turn out brilliantly — like the lavender and vanilla infused
-          vodka that became a house legend. Others are quietly forgotten. Either
-          way, the kitchen is where I feel most like myself. You can find all my
-          recipes over at
-          <a href="http://perisplaceforrecipes.com" class="inline-link">Peri's Place for Recipes</a>.
-        </p>
-      </div>
-
-      <div class="about-section">
-        <h2 class="section-heading">I believe in a good story</h2>
-        <p>
-          This blog started as a place to put the things I couldn't stop thinking
-          about — a funny family photo, a film that floored me, a night of ghost
-          hunting that genuinely spooked us all. Life is full of stories worth
-          telling, and I'd rather write them down than let them disappear.
-        </p>
-      </div>
-
-      <div class="about-section">
-        <h2 class="section-heading">Seattle, rain and all</h2>
-        <p>
-          I've been in Seattle long enough to call it home, and I wouldn't have it
-          any other way. My husband Wolf and I make the most of it — good food,
-          great friends, and the occasional adventure. Wolf has his own corner of
-          the internet over at
-          <a href="http://wolfmoritz.com" class="inline-link">wolfmoritz.com</a>.
-        </p>
-      </div>
-
+    <div class="about-intro">
+      <p class="greeting">A little about me —</p>
+      <h1 class="headline">Living life &amp;<br /><em>loving it.</em></h1>
+      <p class="sub">
+        I’m Peri. I live in France now, which means I spend an unreasonable
+        amount of time eating baguettes and brie and pretending the rain is
+        simply part of the charm. I’ve made peace with the weather and developed
+        a perfectly sensible fondness for a good glass of wine.
+      </p>
+      <p class="sub">
+        I write about the things I love: cooking experiments that occasionally
+        go sideways, stories that make me laugh long after they’re over, some
+        that can still bring a tear to my eye and the rare but memorable moments
+        when life brushes up against the paranormal. It’s all part of the
+        adventure I seem to have wandered into.
+      </p>
     </div>
-
-      <hr class="section-divider" />
-
-      <div class="about-cta">
-        <div class="cta-block">
-          <span class="cta-label">Want to say hello?</span>
-          <a href="/contact" class="read-more">Get in touch &rarr;</a>
-        </div>
-        <div class="cta-block">
-          <span class="cta-label">Ready to read?</span>
-          <a href="/all-stories" class="read-more">Browse the stories &rarr;</a>
-        </div>
-      </div>
-
-  
-
   </div>
+
+  <!-- Divider -->
+  <hr class="section-divider" />
+
+  <!-- Body copy -->
+  <div class="about-body">
+    <div class="about-section">
+      <h2 class="section-heading">The kitchen is my happy place</h2>
+      <p>
+        I’ve been cooking and experimenting for as long as I can remember. Some
+        experiments turn out brilliantly — like the lavender‑vanilla infused
+        vodka that somehow became a house legend. Others fade into merciful
+        obscurity — sea foam candy, ugh. But the kitchen is where I return to
+        myself, again and again. It’s where the day settles, where ideas spark,
+        where I feel most at home. All my recipes live over at
+        <a href="http://perisplaceforrecipes.com" class="inline-link"
+          >Peri's Place for Recipes</a
+        >.
+      </p>
+    </div>
+
+    <div class="about-section">
+      <h2 class="section-heading">I believe in a good story</h2>
+      <p>
+        This blog began simply because it felt like the thing to do. That was
+        more than 12 years ago, in a world that feels far away now. And maybe,
+        just maybe, I can catch that thread of writing life down and hold it a
+        little tighter this time. Life is full of stories worth telling, and I
+        think I’ve gathered a few along the way.
+      </p>
+    </div>
+
+    <div class="about-section">
+      <h2 class="section-heading">France</h2>
+      <p>
+        We haven’t been in France long enough to call it home yet, though the
+        light here tries its best to convince me. I don’t know what the future
+        holds. Wolf — my husband, newly retired from the coffee company named
+        after a whale — and I are leaning into this season with good food, good
+        friends, and the occasional adventure. I have a feeling it’s going to be
+        something wonderful. Wolf keeps his own corner of the internet over at
+        <a href="http://wolfmoritz.com" class="inline-link">wolfmoritz.com</a>.
+      </p>
+    </div>
+  </div>
+
+  <hr class="section-divider" />
+
+  <div class="about-cta">
+    <div class="cta-block">
+      <span class="cta-label">Want to say hello?</span>
+      <a href="/contact" class="read-more">Get in touch &rarr;</a>
+    </div>
+    <div class="cta-block">
+      <span class="cta-label">Ready to read?</span>
+      <a href="/all-stories" class="read-more">Browse the stories &rarr;</a>
+    </div>
+  </div>
+</div>
 {% endblock body %}

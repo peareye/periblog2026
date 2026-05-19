@@ -1,46 +1,79 @@
 {# Contact Form Element #}
 {% import "includes/_macros.html" as pitonMacro %}
 
-<div class="element">
-
-  <h2 class="element__title">{{ element.title }}</h2>
-  {{ element.content }}
-
-  <form class="contact-form" id="contact-form" method="post" accept-charset="utf-8" data-contact-form="true">
-    <input type="hidden" name="{{ site.environment.csrfTokenName }}" value="{{ site.environment.csrfTokenValue }}">
-    <input type="hidden" name="context" value="{{ page.title }}">
-
-    <div class="input-group">
-      <label>Your Name</label>
-      <input type="text" class="contact-form__form-control" name="name" maxlength="100" placeholder="Name"
-        autocomplete="off">
+<main class="contact-main">
+    <div class="contact-intro">
+      <div class="greeting">Drop me a line —</div>
+      <h1 class="headline">Say <em>hello.</em></h1>
+        {{ element.content }}
     </div>
 
-    <div class="input-group">
-      <label>Your Email<span class="text-danger"> *</span></label>
-      <input type="email" class="contact-form__form-control" name="email" maxlength="100" placeholder="Email address"
-        required autocomplete="off">
+  <form 
+    class="contact-form" 
+    id="contact-form" 
+    method="post" 
+    accept-charset="utf-8" 
+    data-contact-form="true">
+
+    <input 
+    type="hidden" 
+    name="{{ site.environment.csrfTokenName }}" 
+    value="{{ site.environment.csrfTokenValue }}">
+
+    <input 
+    type="hidden" 
+    name="context" 
+    value="{{ page.title }}">
+
+    <div class="field-group">
+      <label for="name">Your Name</label>
+      <input 
+      type="text" 
+      id="name"
+      name="name" 
+      maxlength="100" 
+      placeholder="What should I call you?" 
+      required
+      autocomplete="off">
     </div>
 
-    <div class="input-group span">
-      <label>Message<span class="text-danger"> *</span></label>
-      <textarea class="contact-form__form-control" rows="5" name="message" required></textarea>
+    <div class="field-group">
+      <label for="email">Your Email<span class="text-danger"> *</span></label>
+      <input 
+        type="email" 
+        id="email" 
+        name="email" 
+        maxlength="100" 
+        placeholder="So I can write back"
+        required 
+        autocomplete="off"
+        />
     </div>
 
-    <div class="input-group span">
-      <button class="btn btn-submit" type="submit">Submit</button>
+    <div class="field-group">
+      <label for="message">Your Message<span class="text-danger"> *</span></label>
+   <textarea
+          id="message"
+          name="message"
+          rows="6"
+          placeholder="Tell me something good…"
+          required></textarea>
     </div>
 
-    <div class="input-group span">
-      <p><span class="text-danger">* </span>Required</p>
+    <div class="span">
+      <button class="submit-btn" type="submit">Send it my way &rarr;</button>
     </div>
 
     {{ pitonMacro.contactHoneypot() }}
-  </form>
 
-  {# Preload the client response message text, but keep it hidden until form submission by PitonCMS #}
+  </form>
+    {# Preload the client response message text, but keep it hidden until form submission by PitonCMS #}
   <div class="contact-form__response" data-contact-response="true" hidden>
     <p>{{ site.settings.contactFormAcknowledgement }}</p>
   </div>
+</main>
 
-</div>
+
+
+
+

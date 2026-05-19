@@ -1,36 +1,52 @@
-{# Collection Element #}
+{# Collection Element #} {# Get the collection summary set. The second argument
+is the number of items to return per page #} 
 
-{# Get the collection summary set. The second argument is the number of items to return per page #}
-{% set collection = getCollectionPagesWithPagination(element.collection_id, 6) %}
+{% set collection = getCollectionPagesWithPagination(element.collection_id, 8) %} 
 
-<div class="element">
-  <h2>{{ element.title }}</h2>
-  {{ element.content }}
+<section aria-labelledby="cards-heading">
+    {% if element.title %}
+        <h1>{{ element.title }}</h1>
+    {% endif %}
 
-  <ul class="cards">
-    {% for detail in collection %}
-    <a href="{{ getPathForPage(detail.page_slug, detail.collection_slug) }}">
-      <li class="card">
+    {% if element.content %}
+        <p>{{ element.content }}</p>
+    {% endif %}
+
+    <ul
+        class="card-grid"
+        role="list"
+        aria-label="Gallery of a collection"
+    >
+    <li>
+        {% for detail in collection %}
+        <article class="card" aria-labelledby="{{ detail.title }}">
 
         {% if detail.media.filename %}
-        <div class="card__image">
-          <img src="{{ getMediaPath(detail.media.filename, 'thumb') }}">
+        <div class="card__img-wrapper">
+        <img
+        src="{{ getMediaPath(detail.media.filename, 'thumb') }}"
+        alt="{{ detail.title }}"
+        loading="lazy"
+        decoding="async"
+        width="400"
+        height="250"
+        />
         </div>
         {% endif %}
 
-        <div class="card__title">
-          <h3>{{ detail.title }}</h3>
+        <div class="card__body">
+        <a 
+        href="{{ getPathForPage(detail.page_slug, detail.collection_slug) }}" 
+        class="card__link" 
+        aria-label="{{ detail.title }}">
+        </a>
+        <h3 id="card-title-1">{{ detail.title }}</h3>
+        <p> {{ detail.first_element_content }}</p>
         </div>
-        <p class="card__text">
-          {{ detail.first_element_content }}
-        </p>
-
-      </li>
-    </a>
-
+        </article>
+    </li>
     {% endfor %}
-  </ul>
 
-  {# Print pagination navigation #}
-  {{ pagination() }}
-</div>
+    </ul>
+
+</section>

@@ -2,11 +2,11 @@
    CONTACT PAGE
    ══════════════════════════════════════════════════════════════ */
 .contact-main {
-  flex: 1;
+  flex     : 1;
   max-width: 620px;
-  width: 100%;
-  margin: 0 auto;
-  padding: 60px 60px 80px;
+  width    : 100%;
+  margin   : 0 auto;
+  padding  : 60px 60px 80px;
 }
 
 .contact-intro {
@@ -14,29 +14,33 @@
 }
 
 .contact-form {
-  display: flex;
+  display       : flex;
   flex-direction: column;
-  gap: 28px;
-  &__response{
-    background-color: black;
-    color: white;
+  gap           : 28px;
+
+  &__response {
+    font-size: 1.3rem;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background-color: var(--c-accent-dark);
+    color: whitesmoke;
+    padding: 1rem;
   }
 }
 
 .field-group {
-  display: flex;
+  display       : flex;
   flex-direction: column;
-  gap: 8px;
+  gap           : 8px;
 }
 
 /* Label shifts colour when its input is active */
 .field-group label {
-  font-family: 'Helvetica Neue', Arial, sans-serif;
-  font-size: 1rem;
+  font-family   : 'Helvetica Neue', Arial, sans-serif;
+  font-size     : 1rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--c-accent);
-  transition: color 0.2s;
+  color         : var(--c-accent);
+  transition    : color 0.2s;
 }
 
 .field-group:focus-within label {
@@ -45,57 +49,57 @@
 
 .field-group input,
 .field-group textarea {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 1rem;
-  color: var(--c-text);
-  background: var(--c-white);
-  border: 0.5px solid var(--c-border);
+  font-family  : Georgia, 'Times New Roman', serif;
+  font-size    : 1rem;
+  color        : var(--c-text);
+  background   : var(--c-white);
+  border       : 0.5px solid var(--c-border);
   border-radius: 4px;
-  padding: 12px 16px;
-  outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
-  width: 100%;
-  resize: vertical;
+  padding      : 12px 16px;
+  outline      : none;
+  transition   : border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+  width        : 100%;
+  resize       : vertical;
 }
 
 /* Hover: border warms up before the user clicks */
 .field-group input:hover,
 .field-group textarea:hover {
-  border-color: var(--c-warm);
+  border-color    : var(--c-warm);
   background-color: var(--c-bg-hover);
 }
 
 .field-group input::placeholder,
 .field-group textarea::placeholder {
-  color: var(--c-text-subtle);
+  color     : var(--c-text-subtle);
   font-style: italic;
 }
 
 .field-group input:focus,
 .field-group textarea:focus {
-  border-color: var(--c-accent);
-  box-shadow: 0 0 0 3px var(--c-accent-15);
+  border-color    : var(--c-accent);
+  box-shadow      : 0 0 0 3px var(--c-accent-15);
   background-color: var(--c-white);
-  outline: none;
+  outline         : none;
 }
 
 .field-group textarea {
-  min-height: 160px;
+  min-height : 160px;
   line-height: 1.7;
 }
 
 .submit-btn {
-  align-self: flex-start;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 1rem;
-  font-style: italic;
-  color: var(--c-white);
-  background: var(--c-accent);
-  border: 2px solid transparent;
-  border-radius: 4px;
-  padding: 14px 28px;
-  cursor: pointer;
-  transition: background 0.2s, transform 0.15s, box-shadow 0.2s, border-color 0.2s;
+  align-self    : flex-start;
+  font-family   : Georgia, 'Times New Roman', serif;
+  font-size     : 1rem;
+  font-style    : italic;
+  color         : var(--c-white);
+  background    : var(--c-accent);
+  border        : 2px solid transparent;
+  border-radius : 4px;
+  padding       : 14px 28px;
+  cursor        : pointer;
+  transition    : background 0.2s, transform 0.15s, box-shadow 0.2s, border-color 0.2s;
   letter-spacing: 0.01em;
 }
 
@@ -105,17 +109,19 @@
 }
 
 .submit-btn:focus-visible {
-  outline: none;
+  outline     : none;
   border-color: var(--c-text);
-  box-shadow: 0 0 0 3px var(--c-accent-35);
+  box-shadow  : 0 0 0 3px var(--c-accent-35);
 }
 
 .submit-btn:active {
-  transform: scale(0.98);
+  transform : scale(0.98);
   background: var(--c-accent-darker);
 }
+
 @media (max-width: 800px) {
-   /* Contact */
+
+  /* Contact */
   .contact-main {
     padding: 40px 24px 60px;
   }
